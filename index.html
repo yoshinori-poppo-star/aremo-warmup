@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f0821f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="準備運動">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<title>アレモちゃんと滑る前の準備運動</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9f4fb,#0e1a26);--ink:light-dark(#1d2b38,#eaf2f8);--sub:light-dark(#4d6274,#a9bccb);--card:light-dark(#ffffff,#16283a);--line:light-dark(#cfe0ec,#29415a);--acc:#f0821f;--acc2:light-dark(#c75f0a,#ffa654)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Meiryo",sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 16px}
+header div,main{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(24px,6vw,40px);line-height:1.15;margin:0;font-weight:800}
+header p{margin:6px 0 0;font-size:15px}
+main{padding:16px;display:grid;gap:16px}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#fff;border:2px solid var(--line);aspect-ratio:1/1;width:100%;max-width:560px;justify-self:center}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .12s linear}
+.stage img.on{opacity:1}
+.stage img.flip{transform:scaleX(-1)}
+@media(prefers-reduced-motion:reduce){.stage img{transition:none}}
+.bubble{position:absolute;right:4%;top:4%;max-width:46%;z-index:2;background:#fff;color:#2a1a0c;border:3px solid var(--acc);border-radius:16px;padding:6px 12px;font-weight:800;font-size:clamp(14px,3.8vw,18px);line-height:1.35;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.bubble.on{opacity:1;transform:none}
+.panel{background:var(--card);border-radius:18px;padding:16px;border:1px solid var(--line)}
+.no{font-size:14px;color:var(--sub);margin:0}
+h2{font-size:clamp(24px,5.5vw,32px);line-height:1.15;margin:2px 0 4px}
+.amt{display:inline-block;background:var(--acc);color:#fff;border-radius:99px;padding:2px 12px;font-weight:800;font-size:15px}
+.count{display:flex;align-items:baseline;gap:8px;margin:12px 0 6px;flex-wrap:wrap}
+.count .lab{font-size:16px;font-weight:800;color:var(--acc2)}
+.count .num{font-size:44px;font-weight:800;line-height:1}
+.count .tot{font-size:18px;color:var(--sub)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+ul.tips{margin:12px 0 0;padding-left:1.2em}
+ul.tips li{margin:4px 0}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin-top:14px}
+button{font:inherit;font-weight:800;min-height:48px;border-radius:14px;border:2px solid var(--acc);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+#play{background:var(--acc);color:#fff}
+ol.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.list button{width:100%;display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;padding:6px 12px;border:1px solid var(--line);font-weight:500}
+ol.list b{font-weight:800}
+ol.list span.a{font-size:13px;color:var(--sub)}
+ol.list button.cur{border:2px solid var(--acc);background:light-dark(#fff3e6,#2c2416)}
+.side{display:grid;gap:16px}
+footer{max-width:1040px;margin:0 auto;padding:0 16px 28px;font-size:13px;color:var(--sub)}
+footer a{color:var(--acc2)}
+</style>
+</head>
+<body>
+<header><div>
+<h1>アレモちゃんと滑る前の準備運動</h1>
+<p id="sum">8種を順番に、回数と秒数を数えながら動きます。</p>
+</div></header>
+<main>
+<div class="stage" role="img" aria-label="アレモちゃんが準備運動をしている絵" id="stage">
+<div class="bubble" id="bub"></div>
+</div>
+<div class="side">
+<section class="panel" aria-live="polite">
+<p class="no" id="no">1 / 8</p>
+<h2 id="name"></h2>
+<span class="amt" id="amt"></span>
+<div class="count"><span class="lab" id="lab"></span><span class="num" id="num">0</span><span class="tot" id="tot"></span></div>
+<div class="bar"><i id="prog"></i></div>
+<ul class="tips" id="tips"></ul>
+<div class="ctrl"><button id="prev" aria-label="前の運動">◀ 前へ</button><button id="play">一時停止</button><button id="next" aria-label="次の運動">次へ ▶</button></div>
+</section>
+<section class="panel"><ol class="list" id="list"></ol></section>
+</div>
+</main>
+<footer>動きと回数は、Burtonの記事「<a rel="noopener noreferrer" href="https://www.burton.com/en-us/blogs/the-burton-blog/how-to-warm-up-for-snowboarding">How to Warm Up for Snowboarding</a>」の説明をもとにしています。</footer>
+<script src="./app.js"></script>
+</body>
+</html>
