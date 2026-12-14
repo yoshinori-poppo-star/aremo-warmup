@@ -48,6 +48,8 @@ ul.tips li{margin:4px 0}
 button{font:inherit;font-weight:800;min-height:48px;border-radius:14px;border:2px solid var(--acc);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 #play{background:var(--acc);color:#fff}
+.snd{width:100%;margin-top:8px}
+.snd[aria-pressed=true]{background:light-dark(#fff3e6,#2c2416)}
 ol.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 ol.list button{width:100%;display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;padding:6px 12px;border:1px solid var(--line);font-weight:500}
 ol.list b{font-weight:800}
@@ -76,11 +78,12 @@ footer a{color:var(--acc2)}
 <div class="bar"><i id="prog"></i></div>
 <ul class="tips" id="tips"></ul>
 <div class="ctrl"><button id="prev" aria-label="前の運動">◀ 前へ</button><button id="play">一時停止</button><button id="next" aria-label="次の運動">次へ ▶</button></div>
+<button id="snd" class="snd" aria-pressed="false">🔇 音を出す</button>
 </section>
 <section class="panel"><ol class="list" id="list"></ol></section>
 </div>
 </main>
-<footer>動きと回数は、Burtonの記事「<a rel="noopener noreferrer" href="https://www.burton.com/en-us/blogs/the-burton-blog/how-to-warm-up-for-snowboarding">How to Warm Up for Snowboarding</a>」の説明をもとにしています。</footer>
+<footer>動きと回数は、Burtonの記事「<a rel="noopener noreferrer" href="https://www.burton.com/en-us/blogs/the-burton-blog/how-to-warm-up-for-snowboarding">How to Warm Up for Snowboarding</a>」の説明をもとにしています。BGMとアレモの声はElevenLabsで作りました。</footer>
 <script src="./app.js"></script>
 </body>
 </html>
